@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { @apply bg-night text-ink font-body antialiased overflow-x-hidden; }
+
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #0b0d16; }
+.blob { position: absolute; border-radius: 9999px; filter: blur(110px); opacity: .26; animation: drift 26s ease-in-out infinite alternate; }
+.blob.a { width: 40vmax; height: 40vmax; background: #3b82f6; top: -14vmax; left: -12vmax; }
+.blob.b { width: 34vmax; height: 34vmax; background: #ff4d4d; top: 4vmax; right: -12vmax; animation-duration: 31s; }
+.blob.c { width: 36vmax; height: 36vmax; background: #22c55e; bottom: -16vmax; left: 6vmax; animation-duration: 36s; }
+.blob.d { width: 30vmax; height: 30vmax; background: #ffd23f; bottom: -10vmax; right: -6vmax; opacity: .20; animation-duration: 29s; }
+@keyframes drift { to { transform: translate3d(-6vmax, 6vmax, 0) scale(1.12); } }
+.aurora::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 28px 28px; }
+
+.glass {
+  position: relative;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.glass::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, -20%), color-mix(in srgb, var(--c, #ff8a1f) 28%, transparent), transparent 60%);
+}
+.glass:hover::before { opacity: 1; }
+
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 active:scale-95; position: relative; overflow: hidden; }
+.btn-main { background: #ff8a1f; color: #0b0d16; box-shadow: 0 8px 28px rgba(255,138,31,.35); }
+.btn-main:hover { background: #ff8450; }
+.btn-main::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-120%); animation: shine 5s ease-in-out infinite; }
+@keyframes shine { 60%, 100% { transform: translateX(120%); } }
+.btn-ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); }
+.btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+
+.pulse-dot { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 50% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
+
+input, textarea { @apply w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-ink placeholder:text-mute/70 outline-none transition; }
+input:focus, textarea:focus { @apply border-accent ring-2 ring-accent/30; }
+a:focus-visible, button:focus-visible { outline: 2px solid #ff8a1f; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rv { opacity: 1; transform: none; }
+}
